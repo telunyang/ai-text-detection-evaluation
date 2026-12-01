@@ -1,0 +1,20 @@
+{
+  "ledger": "outputs/study_qwen25_completed/evaluation/error_ledger.parquet",
+  "baseline_estimates": "publication/data/error_dependence.csv",
+  "output_dir": "analysis/outputs/dependence",
+  "languages": [
+    "en",
+    "ja",
+    "ko",
+    "zh_cn",
+    "zh_tw"
+  ],
+  "condition": "instruct_paraphrase",
+  "scoring_mode": "full_plain",
+  "replicates": 5000,
+  "batch_size": 250,
+  "seed": 20261027,
+  "sources_per_collection": 1000,
+  "generators": 5,
+  "scorers": 10
+}

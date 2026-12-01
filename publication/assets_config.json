@@ -1,0 +1,87 @@
+{
+  "project_root": "..",
+  "output_dir": "publication/generated",
+  "inputs": {
+    "metrics": "publication/data/metrics.csv",
+    "ecdf": "publication/data/ecdf.csv",
+    "interactions": "publication/data/interactions.csv",
+    "operating": "publication/data/operating.csv",
+    "regression": "publication/data/regression.csv",
+    "lexical_contrasts": "publication/data/lexical_contrasts.csv",
+    "dependence": "publication/data/dependence.csv"
+  },
+  "languages": [
+    "en",
+    "ja",
+    "ko",
+    "zh_cn",
+    "zh_tw"
+  ],
+  "language_labels": {
+    "en": "English",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "zh_cn": "Simplified Chinese",
+    "zh_tw": "Traditional Chinese"
+  },
+  "sizes": [
+    0.5,
+    1.5,
+    3,
+    7,
+    14
+  ],
+  "size_labels": [
+    "0.5",
+    "1.5",
+    "3",
+    "7",
+    "14"
+  ],
+  "font_family": "Times New Roman",
+  "font_pt": 8,
+  "dpi": 600,
+  "width_in": 3.34,
+  "column_width_twips": 4820,
+  "table_font_pt": 8,
+  "table_line_pt": 10,
+  "heights_in": {
+    "1": 5.0,
+    "2": 2.05,
+    "3": 3.4
+  },
+  "heatmap_color_limits": [
+    0.5,
+    1.0
+  ],
+  "operating_examples": [
+    {
+      "title": "Traditional Chinese: 0.5B Base / 0.5B Base",
+      "language": "zh_tw",
+      "condition": "base_raw_continuation",
+      "generator_id": "qwen25_05b_base",
+      "scorer_id": "qwen25_05b_base"
+    },
+    {
+      "title": "Japanese: 0.5B Base / 14B Base",
+      "language": "ja",
+      "condition": "base_raw_continuation",
+      "generator_id": "qwen25_05b_base",
+      "scorer_id": "qwen25_14b_base"
+    },
+    {
+      "title": "Traditional Chinese: 0.5B Base / 14B Base",
+      "language": "zh_tw",
+      "condition": "base_raw_continuation",
+      "generator_id": "qwen25_05b_base",
+      "scorer_id": "qwen25_14b_base"
+    },
+    {
+      "title": "English: 3B Instruct / 14B Base (prompted)",
+      "language": "en",
+      "condition": "instruct_prompted_continuation",
+      "generator_id": "qwen25_3b_it",
+      "scorer_id": "qwen25_14b_base"
+    }
+  ]
+}

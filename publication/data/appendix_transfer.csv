@@ -1,0 +1,5 @@
+language,condition,generator_id,scorer_id,target_fpr,joint_delta_tpr_low,joint_delta_tpr_median,joint_delta_tpr_high,joint_fixed_tpr_low,joint_fixed_tpr_median,joint_fixed_tpr_high,joint_fixed_fpr_low,joint_fixed_fpr_median,joint_fixed_fpr_high
+ko,instruct_paraphrase,qwen25_05b_it,qwen25_7b_it,0.01,-0.33099999999999996,-0.289,-0.23500000000000001,0.009,0.022,0.038,0.003,0.011,0.022
+ko,instruct_paraphrase,qwen25_05b_it,qwen25_7b_it,0.05,-0.41200000000000003,-0.367,-0.3139750000000004,0.041,0.056,0.072,0.036,0.053,0.075
+ko,instruct_prompted_continuation,qwen25_05b_it,qwen25_7b_it,0.01,-0.248,-0.201,-0.15100000000000002,0.038,0.068,0.092,0.003,0.011,0.022
+ko,instruct_prompted_continuation,qwen25_05b_it,qwen25_7b_it,0.05,-0.26,-0.20799999999999996,-0.152,0.111,0.142,0.168,0.036,0.053,0.075

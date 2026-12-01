@@ -1,0 +1,12 @@
+profile:
+  id: gpu4_bf16
+  device_map: auto
+  placement_strategy: auto_gpu_only
+  allowed_gpus:
+  - 0
+  - 1
+  - 2
+  - 3
+  max_memory_per_gpu: 22GiB
+  dtype: bfloat16
+  allow_cpu_offload: false

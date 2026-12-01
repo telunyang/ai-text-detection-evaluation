@@ -1,0 +1,51 @@
+{
+  "run_dir": "outputs/study_qwen25_completed",
+  "output_dir": "analysis/outputs/statistics",
+  "languages": [
+    "en",
+    "ja",
+    "ko",
+    "zh_cn",
+    "zh_tw"
+  ],
+  "condition": "instruct_paraphrase",
+  "seed": 2026102405,
+  "bootstrap_replicates": 5000,
+  "length_bins": 4,
+  "minimum_arm_records": 10,
+  "lexical_features": [
+    "source_generated_sequence_ratio",
+    "source_generated_char4_jaccard"
+  ],
+  "primary_feature": "source_generated_sequence_ratio",
+  "logit_covariates": [
+    "lexical_per_0.1",
+    "character_length_ratio",
+    "log_generated_tokens",
+    "log_source_tokens",
+    "generator_indicators"
+  ],
+  "domain_control": "top_5_hosts_by_selected_source_count_plus_other",
+  "max_domain_levels": 5,
+  "max_irls_iterations": 100,
+  "irls_tolerance": 1e-08,
+  "exact_redundancy_policy": "omit_log_source_tokens_only_if_identical_to_log_generated_tokens",
+  "time_cutoff": "2022-01-01",
+  "time_labels": [
+    "pre_2022",
+    "2022_onward",
+    "missing_or_invalid"
+  ],
+  "time_minimum_sources": 40,
+  "domain_robustness": "exclude_most_common_host_within_language",
+  "sensitivity_condition": "base_raw_continuation",
+  "endpoint_generators": [
+    "qwen25_05b_base",
+    "qwen25_14b_base"
+  ],
+  "endpoint_scorers": [
+    "qwen25_05b_base",
+    "qwen25_14b_base"
+  ],
+  "inference_scope": "revision-stage exploratory; fixed saved calibration; source resampling only; no model inference, generation, or human semantic annotation"
+}

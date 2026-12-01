@@ -1,0 +1,126 @@
+resume:
+  enabled: true
+  policy: strict
+  hash_algorithm: sha256
+  include_code_hash: true
+  code_change_policy: revalidate
+  recheck_output_sha256: true
+  interrupt_grace_seconds: 30
+  terminate_grace_seconds: 10
+  migration_safety:
+    enabled: true
+    backup_before_migration: true
+    max_stale_rejection_fraction: 0.05
+    minimum_stale_rows_for_abort: 5
+    on_excess_stale_rejection: error
+    backup_directory_name: .checkpoint_backups
+  checkpoints:
+    defaults:
+      enabled: true
+      checkpoint_every: 10
+      retry_non_ok: true
+    local_generation:
+      checkpoint_every: 10
+    cloud_generation:
+      checkpoint_every: 1
+    scoring:
+      checkpoint_every: 5
+      retry_non_ok: false
+    binoculars_scoring:
+      checkpoint_every: 5
+      retry_non_ok: false
+    evaluation:
+      checkpoint_every: 1
+      retry_non_ok: false
+  validation:
+    raw_datasets:
+      exact_row_count: true
+      required_columns:
+      - global_id
+      - content
+      - language
+      - content_sha256
+    datasets:
+      required_columns:
+      - global_id
+      - pair_id
+      - content
+      - language
+      - split
+      - content_sha256
+      - split_selection_rank
+      exact_row_count: true
+    local_generation:
+      required_columns:
+      - global_id
+      - language
+      - split
+      - source_text
+      - generated_text
+      - generator_id
+      - generator_family
+      - generator_tuning
+      - generator_size_label
+      - generator_total_parameters_b
+      - generator_scale_order
+      - condition
+      - target_token_count
+      - generated_token_count
+      - generation_attempts
+      - length_match_status
+      - status
+      require_all_status_ok: false
+    cloud_generation:
+      required_columns:
+      - global_id
+      - language
+      - split
+      - source_text
+      - generated_text
+      - generator_id
+      - generator_provider
+      - generator_family
+      - generator_series_label
+      - generator_series_order
+      - condition
+      - target_token_count
+      - generated_token_count
+      - generation_attempts
+      - length_match_status
+      - status
+      require_all_status_ok: false
+    scoring:
+      required_columns:
+      - global_id
+      - language
+      - split
+      - label
+      - scoring_mode
+      - fdg_discrepancy
+      - scorer_id
+      - scorer_relation
+      - scorer_total_parameters_b
+      - scorer_scale_order
+      require_all_status_ok: false
+    local_cohort:
+      required_columns:
+      - global_id
+      - language
+      - split
+      - selected
+      - complete_required_matrix
+      - successful_required_cells
+      - required_cells
+      - exclusion_reason
+      exact_row_count: true
+    cloud_cohort:
+      required_columns:
+      - global_id
+      - language
+      - split
+      - selected
+      - complete_required_matrix
+      - successful_required_cells
+      - required_cells
+      - exclusion_reason
+      exact_row_count: true

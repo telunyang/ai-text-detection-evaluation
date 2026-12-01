@@ -1,0 +1,49 @@
+{
+  "project_root": ".",
+  "stages": {
+    "assets": [
+      "publication/build_publication_assets.py",
+      "--config",
+      "publication/assets_config.json"
+    ],
+    "primary-analysis": [
+      "-m",
+      "fdg_study.cli.analyze_qwen25_paper",
+      "--run-dir",
+      "outputs/study_qwen25_completed",
+      "--output-dir",
+      "outputs/study_qwen25_completed/paper/fdg",
+      "--bootstrap-replicates",
+      "5000",
+      "--workers",
+      "4",
+      "--seed",
+      "20261023"
+    ],
+    "score-diagnostics": [
+      "analysis/scripts/analyze_revision.py",
+      "--config",
+      "analysis/configs/revision_analysis_config.json"
+    ],
+    "interactions": [
+      "analysis/scripts/analyze_offdiagonal_v005.py",
+      "--config",
+      "analysis/configs/offdiagonal_config_v005.json"
+    ],
+    "recalibration": [
+      "analysis/scripts/analyze_joint_calibration_v005.py",
+      "--config",
+      "analysis/configs/joint_calibration_config_v005.json"
+    ],
+    "lexical": [
+      "analysis/scripts/analyze_lexical_v005.py",
+      "--config",
+      "analysis/configs/lexical_config_v005.json"
+    ],
+    "dependence": [
+      "analysis/scripts/analyze_dependence_v017.py",
+      "--config",
+      "analysis/configs/dependence_config_v017.json"
+    ]
+  }
+}

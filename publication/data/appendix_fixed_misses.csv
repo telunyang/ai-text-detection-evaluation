@@ -1,0 +1,6 @@
+language,records,source_clusters,all_ten_misses,at_least_five_misses,all_ten_miss_rate,at_least_five_miss_rate
+en,5000,1000,3129,4680,0.6258,0.936
+ja,5000,1000,2762,4675,0.5524,0.935
+ko,5000,1000,2338,4681,0.4676,0.9362
+zh_cn,5000,1000,3089,4598,0.6178,0.9196
+zh_tw,5000,1000,2066,4021,0.4132,0.8042

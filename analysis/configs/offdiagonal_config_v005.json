@@ -1,0 +1,116 @@
+{
+  "analysis_version": "v0.0.5",
+  "analysis_design": "revision-stage sensitivity; frozen before new off-diagonal outcomes; earlier endpoint results known",
+  "run_dir": "outputs/study_qwen25_completed",
+  "output_dir": "analysis/outputs/statistics",
+  "languages": [
+    "en",
+    "ja",
+    "ko",
+    "zh_cn",
+    "zh_tw"
+  ],
+  "language_labels": [
+    "English",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese"
+  ],
+  "conditions": [
+    "base_raw_continuation",
+    "instruct_prompted_continuation",
+    "instruct_paraphrase"
+  ],
+  "scorer_tunings": [
+    "base",
+    "it"
+  ],
+  "sizes": [
+    "05b",
+    "15b",
+    "3b",
+    "7b",
+    "14b"
+  ],
+  "size_labels": [
+    "0.5B",
+    "1.5B",
+    "3B",
+    "7B",
+    "14B"
+  ],
+  "bootstrap_replicates": 5000,
+  "seed": 20261024,
+  "confidence_quantiles": [
+    0.025,
+    0.975
+  ],
+  "main_rectangle": {
+    "generators": [
+      "05b",
+      "14b"
+    ],
+    "scorers": [
+      "05b",
+      "14b"
+    ]
+  },
+  "OD1": {
+    "generators": [
+      "05b",
+      "14b"
+    ],
+    "scorers": [
+      "15b",
+      "7b"
+    ]
+  },
+  "OD2": {
+    "generators": [
+      "15b",
+      "7b"
+    ],
+    "scorers": [
+      "05b",
+      "14b"
+    ]
+  },
+  "length_sensitivity": {
+    "minimum_sources": 100,
+    "minimum_pair_token_ratio": 0.8,
+    "maximum_pair_token_ratio": 1.25,
+    "seed_offset": 10000,
+    "note": "AI scored-token lengths for a generator pair must be within 25%; select same source IDs for human and AI in all four cells; full-plain Qwen tokenizer counts must agree across scorers"
+  },
+  "mean_ll_sensitivity": {
+    "enabled": true,
+    "orientation": "calibration AUROC below 0.5 gives -1, otherwise +1; never selected from test",
+    "named_bootstrap_only": true
+  },
+  "component_sensitivity": {
+    "enabled": true,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "generators": [
+      "05b",
+      "14b"
+    ],
+    "scorers": [
+      "05b",
+      "14b"
+    ],
+    "note": "Per-text N_A/D_B substitutions; each target scorer retains its original calibration orientation; mathematical sensitivity only, not training-mechanism intervention"
+  },
+  "font": "Times New Roman",
+  "figure_dpi": 400,
+  "main_heatmap": {
+    "width_in": 6.2,
+    "height_in": 4.4,
+    "cell_font_pt": 9,
+    "label_font_pt": 8
+  }
+}

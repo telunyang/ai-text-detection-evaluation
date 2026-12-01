@@ -1,0 +1,40 @@
+{
+  "run_dir": "outputs/study_qwen25_completed",
+  "output_dir": "analysis/outputs/statistics",
+  "languages": [
+    "en",
+    "ja",
+    "ko",
+    "zh_cn",
+    "zh_tw"
+  ],
+  "conditions": [
+    "base_raw_continuation",
+    "instruct_prompted_continuation",
+    "instruct_paraphrase"
+  ],
+  "bootstrap_replicates": 5000,
+  "seed": 20261024,
+  "targets": [
+    0.01,
+    0.05
+  ],
+  "lexical_edges": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1.000001
+  ],
+  "length_edges": [
+    0,
+    0.8,
+    1.0,
+    1.2,
+    10000
+  ],
+  "figure_dpi": 400,
+  "roc_generator": "qwen25_05b_base",
+  "roc_scorer": "qwen25_14b_base",
+  "font": "Times New Roman"
+}

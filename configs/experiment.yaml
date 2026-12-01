@@ -1,0 +1,192 @@
+experiment:
+  name: fdg_base_instruct_multilingual
+  seed: 0
+  input_root: data/normalized
+  output_root: outputs
+  languages:
+  - zh_tw
+  - zh_cn
+  - en
+  - ja
+  - ko
+  splits:
+  - calibration
+  - test
+  text_column: content
+  id_column: global_id
+  length:
+    min_tokens: 150
+    max_tokens: 850
+  generation:
+    prefix:
+      fixed_tokens: 30
+      robustness_enabled: false
+      robustness_fraction: 0.1
+    conditions_by_tuning:
+      base:
+      - base_raw_continuation
+      instruct:
+      - instruct_prompted_continuation
+      - instruct_paraphrase
+    length_alignment:
+      base_continuation_extra_tokens: 32
+      prompted_continuation_extra_tokens: 96
+      paraphrase_extra_tokens: 128
+      local:
+        max_attempts: 3
+        retry_on_short: true
+        seed_stride: 1000003
+        request_growth_factor: 1.35
+        enforce_min_new_tokens: true
+        min_new_tokens_buffer: 8
+        max_new_tokens_ceiling: 4096
+        on_shortfall: error
+    local_defaults:
+      seed: 0
+      do_sample: true
+      temperature: 1.0
+      top_p: 1.0
+      top_k: 0
+      min_p: null
+      typical_p: 1.0
+      epsilon_cutoff: 0.0
+      eta_cutoff: 0.0
+      repetition_penalty: 1.0
+      encoder_repetition_penalty: 1.0
+      no_repeat_ngram_size: 0
+      renormalize_logits: false
+      num_beams: 1
+      num_beam_groups: 1
+      diversity_penalty: 0.0
+      length_penalty: 1.0
+      early_stopping: false
+      max_time: null
+      use_cache: true
+      num_return_sequences: 1
+    condition_overrides:
+      base_raw_continuation: {}
+      instruct_prompted_continuation: {}
+      instruct_paraphrase: {}
+    completion:
+      local:
+        enabled: true
+        require_exact_target_count: true
+        require_exact_length: true
+        require_all_required_cells: true
+        max_failure_rate_per_model_condition: 0.015
+        failure_rate_scope: language_split
+        on_isolated_failure: common_reserve
+        on_systematic_failure: error
+        selection_order:
+        - split_selection_rank
+        - global_id
+    output_sanitization:
+      enabled: true
+      store_raw_output: false
+      store_removed_content: false
+      on_residual_leak: error
+      require_nonempty_output: true
+      migrate_legacy_clean_rows: true
+      harmony_families:
+      - gpt-oss
+      extract_final_channels:
+      - final
+      drop_harmony_channels:
+      - analysis
+      - commentary
+      strip_tagged_blocks:
+      - think
+      - thinking
+      - analysis
+      - reasoning
+      - scratchpad
+      strip_labeled_reasoning_preamble: true
+      strip_control_tokens: true
+      prohibited_markers:
+      - <think
+      - </think
+      - <thinking
+      - </thinking
+      - <analysis
+      - </analysis
+      - <reasoning
+      - </reasoning
+      - <scratchpad
+      - </scratchpad
+      - <|channel|>analysis
+      - <|channel|>commentary
+      - <|channel|>final
+      - <|message|>
+      - <|start|>
+      - <|end|>
+      - <|return|>
+      - <|call|>
+      - <tool_call
+      - </tool_call
+      - <final
+      - </final
+      - <answer
+      - </answer
+      - <response
+      - </response
+      extract_final_tagged_blocks:
+      - final
+      - answer
+      - response
+  scoring_modes:
+  - full_plain
+  - suffix_plain
+  - context_aligned
+  cloud_scoring_modes:
+  - full_plain
+  - suffix_plain
+  evaluation:
+    threshold_strategy: empirical_fpr
+    target_fprs:
+    - 0.01
+    - 0.05
+    threshold_quantile: 0.99
+    orientation_from_calibration: true
+    require_disjoint_source_ids: true
+    bootstrap_replicates: 5000
+    bootstrap_seed: 42
+    minimum_expected_tail_observations: 10
+    insufficient_tail_policy: warn
+    local:
+      metrics:
+        calibration_diagnostics: true
+        raw_auroc: true
+        calibrated_auroc: true
+        auprc: true
+        operating_points: true
+        bootstrap_ci: true
+      artifacts:
+        metrics_csv: true
+        metrics_parquet: true
+        thresholds_csv: true
+        thresholds_parquet: true
+        error_ledger_parquet: true
+        summary_json: true
+    cloud:
+      metrics:
+        calibration_diagnostics: true
+        raw_auroc: true
+        calibrated_auroc: true
+        auprc: true
+        operating_points: false
+        bootstrap_ci: false
+      artifacts:
+        metrics_csv: true
+        metrics_parquet: true
+        thresholds_csv: false
+        thresholds_parquet: false
+        error_ledger_parquet: false
+        summary_json: true
+  error_analysis:
+    persistent_fraction: 0.5
+    near_boundary_normalized: 0.25
+    char_ngram_size: 4
+    save_token_details: false
+  cross_scoring:
+    enabled: true
+    sample_per_language: 50

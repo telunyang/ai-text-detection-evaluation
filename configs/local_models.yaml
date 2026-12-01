@@ -1,0 +1,11 @@
+model_files:
+- configs/local_models/qwen25_05b_base.yaml
+- configs/local_models/qwen25_05b_it.yaml
+- configs/local_models/qwen25_15b_base.yaml
+- configs/local_models/qwen25_15b_it.yaml
+- configs/local_models/qwen25_3b_base.yaml
+- configs/local_models/qwen25_3b_it.yaml
+- configs/local_models/qwen25_7b_base.yaml
+- configs/local_models/qwen25_7b_it.yaml
+- configs/local_models/qwen25_14b_base.yaml
+- configs/local_models/qwen25_14b_it.yaml

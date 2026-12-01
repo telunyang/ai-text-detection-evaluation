@@ -1,0 +1,11 @@
+language,lexical_feature,records,sources,supported_records,supported_fraction,supported_strata,high_minus_low,ci_low,ci_high,bootstrap_replicates,undefined_draws,weighting
+en,source_generated_sequence_ratio,5000,1000,5000,1.0,20,0.3196970637982723,0.29566479736694873,0.344508582168638,5000,0,observed_stratum_size_fixed
+en,source_generated_char4_jaccard,5000,1000,5000,1.0,20,0.3244971396158179,0.30007065566760716,0.3494046522890125,5000,0,observed_stratum_size_fixed
+ja,source_generated_sequence_ratio,5000,1000,5000,1.0,20,0.4327999999999999,0.40865390049236594,0.4570232157363614,5000,0,observed_stratum_size_fixed
+ja,source_generated_char4_jaccard,5000,1000,5000,1.0,20,0.43920000000000003,0.4151559947475354,0.4626464917390362,5000,0,observed_stratum_size_fixed
+ko,source_generated_sequence_ratio,5000,1000,5000,1.0,20,0.2682691909577392,0.24360737461495857,0.2922852853152807,5000,0,observed_stratum_size_fixed
+ko,source_generated_char4_jaccard,5000,1000,5000,1.0,20,0.27226924095149,0.24775232642092226,0.2971274604571256,5000,0,observed_stratum_size_fixed
+zh_cn,source_generated_sequence_ratio,5000,1000,5000,1.0,20,0.2789444241102771,0.2543205826409082,0.30272394454421064,5000,0,observed_stratum_size_fixed
+zh_cn,source_generated_char4_jaccard,5000,1000,5000,1.0,20,0.2829444825465483,0.258579890773659,0.30646898746831863,5000,0,observed_stratum_size_fixed
+zh_tw,source_generated_sequence_ratio,5000,1000,5000,1.0,20,0.44161954688597005,0.415232615646687,0.46685896767142543,5000,0,observed_stratum_size_fixed
+zh_tw,source_generated_char4_jaccard,5000,1000,5000,1.0,20,0.4480195058771111,0.4225424233815071,0.4729573528894213,5000,0,observed_stratum_size_fixed

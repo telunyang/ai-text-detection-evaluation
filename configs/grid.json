@@ -1,0 +1,12 @@
+{
+  "run_dir": "outputs/study_qwen25_completed",
+  "datasets": "configs/datasets.yaml",
+  "experiment": "configs/experiment.yaml",
+  "models": "configs/local_models.yaml",
+  "hardware": "configs/hardware.yaml",
+  "prompts": "configs/prompts.yaml",
+  "resume": "configs/resume.yaml",
+  "download": "configs/download.yaml",
+  "candidate_per_split": 1050,
+  "selected_per_split": 1000
+}

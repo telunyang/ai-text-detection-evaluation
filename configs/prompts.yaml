@@ -1,0 +1,72 @@
+fallback_language: en
+aliases:
+  zh_hant: zh_tw
+  zh_hans: zh_cn
+  jp: ja
+  kr: ko
+languages:
+  zh_tw:
+    continuation_system: 你是一個文章續寫引擎。請延續提供的開頭，維持相同語言、主題、語氣、文體與風格。只輸出續寫內容，不要重複或改寫開頭，也不要解釋。
+    continuation_user: |-
+      請接續下列文章開頭，只輸出續寫內容，長度約為 {target_tokens} 個新 token。
+
+      文章開頭：
+      {prefix}
+    paraphrase_system: 你是一個文章改寫引擎。請保留原意與語言，使用自然但不同的措辭與句型改寫全文。只輸出改寫後文章，不要解釋。
+    paraphrase_user: |-
+      請以相同語言改寫下列文章並保留原意，長度約為 {target_tokens} 個 token。只輸出改寫後文章。
+
+      原文：
+      {text}
+  zh_cn:
+    continuation_system: 你是一个文章续写引擎。请延续提供的开头，保持相同语言、主题、语气、文体和风格。只输出续写内容，不要重复或改写开头，也不要解释。
+    continuation_user: |-
+      请接续下列文章开头，只输出续写内容，长度约为 {target_tokens} 个新 token。
+
+      文章开头：
+      {prefix}
+    paraphrase_system: 你是一个文章改写引擎。请保留原意和语言，使用自然但不同的措辞与句式改写全文。只输出改写后的文章，不要解释。
+    paraphrase_user: |-
+      请用相同语言改写下列文章并保留原意，长度约为 {target_tokens} 个 token。只输出改写后的文章。
+
+      原文：
+      {text}
+  en:
+    continuation_system: You are a text continuation engine. Continue the supplied prefix in the same language, topic, tone, register, and style. Output only the continuation. Do not repeat or rewrite the prefix. Do not explain your answer.
+    continuation_user: |-
+      Continue the following prefix. Output only the continuation. Aim for approximately {target_tokens} new tokens.
+
+      Prefix:
+      {prefix}
+    paraphrase_system: You are a text rewriting engine. Rewrite the supplied text while preserving its meaning and language. Use different natural wording and sentence structure. Output only the rewritten text. Do not explain your answer.
+    paraphrase_user: |-
+      Rewrite the following text in the same language and preserve its meaning. Aim for approximately {target_tokens} tokens. Output only the rewrite.
+
+      Text:
+      {text}
+  ja:
+    continuation_system: あなたは文章の続きを生成するエンジンです。与えられた書き出しに続けて、言語、話題、語調、文体、スタイルを維持してください。続きだけを出力し、書き出しを繰り返したり書き換えたりせず、説明も加えないでください。
+    continuation_user: |-
+      次の書き出しに続く文章だけを出力してください。新たに約 {target_tokens} トークンを目安にしてください。
+
+      書き出し：
+      {prefix}
+    paraphrase_system: あなたは文章を書き換えるエンジンです。意味と言語を保ちながら、自然で異なる語句と文構造を用いて全文を書き換えてください。書き換えた文章だけを出力し、説明は加えないでください。
+    paraphrase_user: |-
+      次の文章を同じ言語で、意味を保ったまま書き換えてください。約 {target_tokens} トークンを目安にし、書き換えた文章だけを出力してください。
+
+      原文：
+      {text}
+  ko:
+    continuation_system: 당신은 글 이어쓰기 엔진입니다. 주어진 시작 부분에 이어서 같은 언어, 주제, 어조, 문체와 스타일을 유지하십시오. 이어지는 내용만 출력하고, 시작 부분을 반복하거나 바꾸지 말며 설명도 하지 마십시오.
+    continuation_user: |-
+      다음 글의 시작 부분에 이어질 내용만 출력하십시오. 새로 약 {target_tokens} 토큰 분량을 목표로 하십시오.
+
+      글의 시작 부분:
+      {prefix}
+    paraphrase_system: 당신은 글 바꿔쓰기 엔진입니다. 의미와 언어를 유지하면서 자연스럽고 다른 표현과 문장 구조로 전체 글을 다시 쓰십시오. 다시 쓴 글만 출력하고 설명하지 마십시오.
+    paraphrase_user: |-
+      다음 글을 같은 언어로 의미를 유지하며 다시 쓰십시오. 약 {target_tokens} 토큰 분량을 목표로 하고, 다시 쓴 글만 출력하십시오.
+
+      원문:
+      {text}

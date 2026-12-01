@@ -1,0 +1,123 @@
+download:
+  # Safe default for mixed repositories. Individual very-large models can select
+  # their own profile in configs/local_models/<model>.yaml.
+  # Explicit one-run override still wins:
+  #   FDG_DOWNLOAD_PROFILE=xet_parallel RUN_ID=study bash scripts/run_all.sh
+  default_profile: http_safe
+
+  # Explicit HF_* variables exported by the caller take precedence. The downloader
+  # prints DOWNLOAD_ENV_OVERRIDE whenever an external value changes a profile.
+  environment_precedence: external
+
+  reuse_complete_cache: true
+  verify_snapshot: true
+  # Unlocked .lock files are harmless. Active locks are OS-level locks and mean a
+  # downloader is still alive; never delete them blindly.
+  cleanup_stale_locks: false
+  # A project-recorded worker whose controller died is terminated on the next run.
+  orphan_process_policy: terminate
+
+  dataset_streaming:
+    max_rounds: 4
+    retry_backoff_seconds: 5
+    seed_stride: 1000003
+    stop_after_no_progress_rounds: 2
+
+  profiles:
+    xet_parallel:
+      description: Maximum-throughput hf-xet mode for high-bandwidth SSD/NVMe hosts with at least 64 GB RAM.
+      max_workers: 8
+      active_lock_policy: error
+      lock_wait_timeout_seconds: 120
+      lock_poll_seconds: 5
+      stall_timeout_seconds: 1800
+      progress_report_seconds: 30
+      max_attempts: 2
+      retry_backoff_seconds: 20
+      orphan_process_policy: terminate
+      interrupt_grace_seconds: 15
+      terminate_grace_seconds: 5
+      environment:
+        HF_HUB_DISABLE_XET: "0"
+        HF_XET_HIGH_PERFORMANCE: "1"
+        HF_XET_RECONSTRUCT_WRITE_SEQUENTIALLY: "0"
+        HF_XET_CHUNK_CACHE_SIZE_BYTES: "0"
+        HF_HUB_DOWNLOAD_TIMEOUT: "300"
+        HF_HUB_ETAG_TIMEOUT: "60"
+        HF_HUB_VERBOSITY: info
+        RUST_LOG: warn
+
+    # Recommended for gpt-oss-120b and other large multi-shard repositories.
+    # It uses Xet but limits both repository-file concurrency and per-file range
+    # concurrency, reducing file descriptors, memory pressure, and lock fan-out.
+    xet_balanced:
+      description: Bounded-concurrency hf-xet mode for very large multi-shard models on SSD/NVMe.
+      max_workers: 2
+      active_lock_policy: error
+      lock_wait_timeout_seconds: 120
+      lock_poll_seconds: 5
+      stall_timeout_seconds: 1800
+      progress_report_seconds: 30
+      max_attempts: 3
+      retry_backoff_seconds: 20
+      orphan_process_policy: terminate
+      interrupt_grace_seconds: 15
+      terminate_grace_seconds: 5
+      environment:
+        HF_HUB_DISABLE_XET: "0"
+        HF_XET_HIGH_PERFORMANCE: "0"
+        HF_XET_RECONSTRUCT_WRITE_SEQUENTIALLY: "0"
+        HF_XET_NUM_CONCURRENT_RANGE_GETS: "8"
+        HF_XET_FIXED_DOWNLOAD_CONCURRENCY: "4"
+        HF_XET_CHUNK_CACHE_SIZE_BYTES: "0"
+        HF_HUB_DOWNLOAD_TIMEOUT: "300"
+        HF_HUB_ETAG_TIMEOUT: "60"
+        HF_HUB_VERBOSITY: info
+        RUST_LOG: warn
+
+    xet_sequential:
+      description: Conservative hf-xet mode for HDD or slower shared storage.
+      max_workers: 2
+      active_lock_policy: error
+      lock_wait_timeout_seconds: 120
+      lock_poll_seconds: 5
+      stall_timeout_seconds: 1800
+      progress_report_seconds: 30
+      max_attempts: 3
+      retry_backoff_seconds: 20
+      orphan_process_policy: terminate
+      interrupt_grace_seconds: 15
+      terminate_grace_seconds: 5
+      environment:
+        HF_HUB_DISABLE_XET: "0"
+        HF_XET_HIGH_PERFORMANCE: "0"
+        HF_XET_RECONSTRUCT_WRITE_SEQUENTIALLY: "1"
+        HF_XET_NUM_CONCURRENT_RANGE_GETS: "4"
+        HF_XET_FIXED_DOWNLOAD_CONCURRENCY: "2"
+        HF_XET_CHUNK_CACHE_SIZE_BYTES: "0"
+        HF_HUB_DOWNLOAD_TIMEOUT: "300"
+        HF_HUB_ETAG_TIMEOUT: "60"
+        HF_HUB_VERBOSITY: info
+        RUST_LOG: warn
+
+    http_safe:
+      description: Single-worker HTTP fallback for ordinary repositories or Xet-specific failures.
+      max_workers: 1
+      active_lock_policy: error
+      lock_wait_timeout_seconds: 60
+      lock_poll_seconds: 5
+      stall_timeout_seconds: 1200
+      progress_report_seconds: 30
+      max_attempts: 3
+      retry_backoff_seconds: 15
+      orphan_process_policy: terminate
+      interrupt_grace_seconds: 15
+      terminate_grace_seconds: 5
+      environment:
+        HF_HUB_DISABLE_XET: "1"
+        HF_XET_HIGH_PERFORMANCE: "0"
+        HF_XET_RECONSTRUCT_WRITE_SEQUENTIALLY: "1"
+        HF_HUB_DOWNLOAD_TIMEOUT: "300"
+        HF_HUB_ETAG_TIMEOUT: "60"
+        HF_HUB_VERBOSITY: info
+        RUST_LOG: warn

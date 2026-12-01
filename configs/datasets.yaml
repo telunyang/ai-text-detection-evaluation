@@ -1,0 +1,185 @@
+settings:
+  raw_dir: data/raw
+  normalized_dir: data/normalized
+  raw_format: parquet
+  seed: 42
+  raw_max_rows: 10000
+  scan_limit: 100000
+  tokenizer_model: google/gemma-4-31B-it
+  add_special_tokens: true
+  token_batch_size: 64
+  min_tokens: 150
+  max_tokens: 850
+  overlong_document_policy: truncate
+  num_train: 3150
+  num_test: 3150
+  train_split_name: calibration
+  train_seed: 42
+  test_seed: 43
+  split_assignment_policy: stable_hash_partition
+  calibration_partition_fraction: 0.5
+datasets:
+  zh_tw:
+    cache_compatibility_id: hplt-public-uniform-2025-07:zh_tw
+    local_text_column: null
+    local_id_column: null
+    sources:
+    - type: hplt3
+      dataset_id: HPLT/HPLT3.0
+      language_code: cmn_Hant
+      config: cmn_Hant
+      release: 3.0-2025-07
+      map_url: https://data.hplt-project.org/three/sorted/cmn_Hant.map
+      max_shards: 16
+      split: train
+      shuffle: true
+      shuffle_buffer: 10000
+      scan_limit: 100000
+      http_retries: 3
+      connect_timeout_seconds: 30
+      map_timeout_seconds: 60
+      read_timeout_seconds: 300
+      text_fields:
+      - text
+      id_fields:
+      - id
+      title_fields: []
+      url_fields:
+      - u
+      authority: HPLT consortium / Internet Archive and Common Crawl
+      dataset_page: https://huggingface.co/datasets/HPLT/HPLT3.0
+      license: cc0-1.0
+      min_chars: 250
+      max_chars: 50000
+      script_filter: traditional
+      minimum_script_evidence: 3
+  zh_cn:
+    cache_compatibility_id: hplt-public-uniform-2025-07:zh_cn
+    local_text_column: null
+    local_id_column: null
+    sources:
+    - type: hplt3
+      dataset_id: HPLT/HPLT3.0
+      language_code: cmn_Hans
+      config: cmn_Hans
+      release: 3.0-2025-07
+      map_url: https://data.hplt-project.org/three/sorted/cmn_Hans.map
+      max_shards: 16
+      split: train
+      shuffle: true
+      shuffle_buffer: 10000
+      scan_limit: 100000
+      http_retries: 3
+      connect_timeout_seconds: 30
+      map_timeout_seconds: 60
+      read_timeout_seconds: 300
+      text_fields:
+      - text
+      id_fields:
+      - id
+      title_fields: []
+      url_fields:
+      - u
+      authority: HPLT consortium / Internet Archive and Common Crawl
+      dataset_page: https://huggingface.co/datasets/HPLT/HPLT3.0
+      license: cc0-1.0
+      min_chars: 250
+      max_chars: 50000
+      script_filter: simplified
+      minimum_script_evidence: 3
+  en:
+    cache_compatibility_id: hplt-public-uniform-2025-07:en
+    local_text_column: null
+    local_id_column: null
+    sources:
+    - type: hplt3
+      dataset_id: HPLT/HPLT3.0
+      language_code: eng_Latn
+      config: eng_Latn
+      release: 3.0-2025-07
+      map_url: https://data.hplt-project.org/three/sorted/eng_Latn.map
+      max_shards: 16
+      split: train
+      shuffle: true
+      shuffle_buffer: 10000
+      scan_limit: 100000
+      http_retries: 3
+      connect_timeout_seconds: 30
+      map_timeout_seconds: 60
+      read_timeout_seconds: 300
+      text_fields:
+      - text
+      id_fields:
+      - id
+      title_fields: []
+      url_fields:
+      - u
+      authority: HPLT consortium / Internet Archive and Common Crawl
+      dataset_page: https://huggingface.co/datasets/HPLT/HPLT3.0
+      license: cc0-1.0
+      min_chars: 500
+      max_chars: 50000
+  ja:
+    cache_compatibility_id: hplt-public-uniform-2025-07:ja
+    local_text_column: null
+    local_id_column: null
+    sources:
+    - type: hplt3
+      dataset_id: HPLT/HPLT3.0
+      language_code: jpn_Jpan
+      config: jpn_Jpan
+      release: 3.0-2025-07
+      map_url: https://data.hplt-project.org/three/sorted/jpn_Jpan.map
+      max_shards: 16
+      split: train
+      shuffle: true
+      shuffle_buffer: 10000
+      scan_limit: 100000
+      http_retries: 3
+      connect_timeout_seconds: 30
+      map_timeout_seconds: 60
+      read_timeout_seconds: 300
+      text_fields:
+      - text
+      id_fields:
+      - id
+      title_fields: []
+      url_fields:
+      - u
+      authority: HPLT consortium / Internet Archive and Common Crawl
+      dataset_page: https://huggingface.co/datasets/HPLT/HPLT3.0
+      license: cc0-1.0
+      min_chars: 250
+      max_chars: 50000
+  ko:
+    cache_compatibility_id: hplt-public-uniform-2025-07:ko
+    local_text_column: null
+    local_id_column: null
+    sources:
+    - type: hplt3
+      dataset_id: HPLT/HPLT3.0
+      language_code: kor_Hang
+      config: kor_Hang
+      release: 3.0-2025-07
+      map_url: https://data.hplt-project.org/three/sorted/kor_Hang.map
+      max_shards: 16
+      split: train
+      shuffle: true
+      shuffle_buffer: 10000
+      scan_limit: 100000
+      http_retries: 3
+      connect_timeout_seconds: 30
+      map_timeout_seconds: 60
+      read_timeout_seconds: 300
+      text_fields:
+      - text
+      id_fields:
+      - id
+      title_fields: []
+      url_fields:
+      - u
+      authority: HPLT consortium / Internet Archive and Common Crawl
+      dataset_page: https://huggingface.co/datasets/HPLT/HPLT3.0
+      license: cc0-1.0
+      min_chars: 250
+      max_chars: 50000

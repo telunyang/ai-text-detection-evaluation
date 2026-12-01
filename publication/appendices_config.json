@@ -1,0 +1,26 @@
+{
+  "project_root": "..",
+  "output_dir": "publication/generated_appendices",
+  "languages": {
+    "en": "English",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "zh_cn": "Simplified Chinese",
+    "zh_tw": "Traditional Chinese"
+  },
+  "conditions": {
+    "base_raw_continuation": "Base continuation",
+    "instruct_prompted_continuation": "Prompted continuation",
+    "instruct_paraphrase": "Paraphrasing"
+  },
+  "inputs": {
+    "interactions": "publication/data/appendix_interactions.csv",
+    "calibration": "publication/data/appendix_calibration.csv",
+    "transfer": "publication/data/appendix_transfer.csv",
+    "fixed_misses": "publication/data/appendix_fixed_misses.csv",
+    "joint_misses": "publication/data/appendix_joint_misses.csv",
+    "lexical": "publication/data/appendix_lexical.csv",
+    "likelihood": "publication/data/appendix_likelihood.csv",
+    "composition": "publication/data/appendix_composition.csv"
+  }
+}

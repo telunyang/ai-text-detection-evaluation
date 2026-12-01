@@ -1,0 +1,32 @@
+{
+  "run_dir": "outputs/study_qwen25_completed",
+  "output_dir": "analysis/outputs/statistics",
+  "bootstrap_replicates": 5000,
+  "seed": 20261025,
+  "languages": [
+    "en",
+    "ja",
+    "ko",
+    "zh_cn",
+    "zh_tw"
+  ],
+  "sizes": [
+    "05b",
+    "15b",
+    "3b",
+    "7b",
+    "14b"
+  ],
+  "targets": [
+    0.01,
+    0.05
+  ],
+  "near_chance_calibration_band": 0.03,
+  "near_chance_test_auroc_max": 0.55,
+  "prediction_batch_size": 250,
+  "leave_out_units": [
+    "generator_id",
+    "condition"
+  ],
+  "inference_allowed": false
+}

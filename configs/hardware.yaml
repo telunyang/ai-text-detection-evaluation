@@ -1,0 +1,33 @@
+hardware:
+  cuda_visible_devices: 0,1,2,3
+  defaults:
+    profile: gpu4_bf16
+    device_map: auto
+    placement_strategy: auto_gpu_only
+    dtype: bfloat16
+    trust_remote_code: true
+    low_cpu_mem_usage: true
+    attention_backend: auto
+    attention_backend_by_family:
+      qwen2.5: sdpa
+    offload_folder: .cache/model_offload
+    allow_cpu_offload: false
+    allow_disk_offload: false
+  cpu_memory_when_enabled: 96GiB
+  runtime_memory_guard:
+    enabled: true
+    clamp_to_current_free_memory: true
+    reserve_per_gpu: 1GiB
+    minimum_usable_per_gpu: 512MiB
+  environment:
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    TOKENIZERS_PARALLELISM: 'false'
+  telemetry:
+    sample_interval_seconds: 1
+    gpu_hourly_usd: 0.0
+    electricity_usd_per_kwh: 0.0
+  require_explicit_model_profile: true
+profile_files:
+- configs/hardware_profiles/gpu1_bf16.yaml
+- configs/hardware_profiles/gpu2_bf16.yaml
+- configs/hardware_profiles/gpu4_bf16.yaml
