@@ -1,6 +1,10 @@
 # AI Text Detection Across Local Scoring Models and Calibration Settings
 
+![圆形代表原文，菱形代表生成文本。更换评分模型可能改变两篇文本的得分顺序。校准数据用于确定分数方向和阈值，再将规则应用于独立测试文本，比较误报、漏检和多个模型共同漏检的情况。](assets/scoring-and-calibration.png)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+圆形代表原文，菱形代表生成文本。更换评分模型可能改变两篇文本的得分顺序。校准数据用于确定分数方向和阈值，再将规则应用于独立测试文本，比较误报、漏检和多个模型共同漏检的情况。
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, Yuen-Hsien Tseng
 
@@ -15,12 +19,13 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[analysis,test]"
 python -m pytest -q tests
+python publication/build_workflow.py --config publication/workflow_config.json
 python publication/build_publication_assets.py --config publication/assets_config.json
 python publication/build_appendix_tables.py --config publication/appendices_config.json
 python judge/review.py --config judge/config.json replay
 ```
 
-图 1–3 会输出到 `publication/generated/`，包含 600 dpi PNG、PDF 与 SVG。输出表 I、II 对应主文表 1、2。表 3 是 LaTeX 内的报告建议。输出表 III 和附录输出 IV–XI 对应主文表 4–12；表 13、14 使用第 2 节的数据，表 15 使用第 3 节的评分。
+结果图 2–4 会输出到 `publication/generated/`，包含 600 dpi PNG、PDF 与 SVG。输出表 I、II 对应主文表 1、2。表 3 是 LaTeX 内的报告建议。输出表 III 和附录输出 IV–XI 对应主文表 4–12；表 13、14 使用第 2 节的数据，表 15 使用第 3 节的评分。
 
 ## 2. 从封存分数重算统计
 

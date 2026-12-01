@@ -1,6 +1,10 @@
 # AI Text Detection Across Local Scoring Models and Calibration Settings
 
+![丸は原文、ひし形は生成文を表します。採点モデルを替えると順位が逆転する場合があります。校正データで判定の向きとしきい値を決め、別のテスト文で誤検出、見逃し、複数モデルに共通する見逃しを比較します。](assets/scoring-and-calibration.png)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+丸は原文、ひし形は生成文を表します。採点モデルを替えると順位が逆転する場合があります。校正データで判定の向きとしきい値を決め、別のテスト文で誤検出、見逃し、複数モデルに共通する見逃しを比較します。
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, Yuen-Hsien Tseng
 
@@ -15,12 +19,13 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[analysis,test]"
 python -m pytest -q tests
+python publication/build_workflow.py --config publication/workflow_config.json
 python publication/build_publication_assets.py --config publication/assets_config.json
 python publication/build_appendix_tables.py --config publication/appendices_config.json
 python judge/review.py --config judge/config.json replay
 ```
 
-図 1–3 は `publication/generated/` に 600 dpi の PNG、PDF、SVG として保存されます。出力表 I・II は本文の表 1・2、出力表 III と付録用の IV–XI は表 4–12 に対応します。本文の表 3 は LaTeX に記載した報告項目の提案です。表 13・14 は第 2 節、表 15 は第 3 節のデータを使います。
+結果を示す図 2–4 は `publication/generated/` に 600 dpi の PNG、PDF、SVG として保存されます。出力表 I・II は本文の表 1・2、出力表 III と付録用の IV–XI は表 4–12 に対応します。本文の表 3 は LaTeX に記載した報告項目の提案です。表 13・14 は第 2 節、表 15 は第 3 節のデータを使います。
 
 ## 2. 保存済みのスコアから統計量を再計算する
 

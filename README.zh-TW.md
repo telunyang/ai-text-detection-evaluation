@@ -1,6 +1,10 @@
 # AI Text Detection Across Local Scoring Models and Calibration Settings
 
+![圓形代表原文，菱形代表生成文本。更換評分模型後，兩篇文本的分數排序可能對調。校準資料用來決定分數往哪一側代表生成文本，以及門檻設在哪裡。將規則套用到另一批測試文本，就能比較原文被誤標、生成文本被漏判及多個模型共同漏判的情形。](assets/scoring-and-calibration.png)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+圓形代表原文，菱形代表生成文本。更換評分模型後，兩篇文本的分數排序可能對調。校準資料用來決定分數往哪一側代表生成文本，以及門檻設在哪裡。將規則套用到另一批測試文本，就能比較原文被誤標、生成文本被漏判及多個模型共同漏判的情形。
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, Yuen-Hsien Tseng
 
@@ -15,12 +19,13 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[analysis,test]"
 python -m pytest -q tests
+python publication/build_workflow.py --config publication/workflow_config.json
 python publication/build_publication_assets.py --config publication/assets_config.json
 python publication/build_appendix_tables.py --config publication/appendices_config.json
 python judge/review.py --config judge/config.json replay
 ```
 
-圖 1–3 會輸出到 `publication/generated/`，包含 600 dpi PNG、PDF 與 SVG。輸出表 I、II 對應主文表 1、2。表 3 是 LaTeX 內的報告建議。輸出表 III 和附錄輸出 IV–XI 對應主文表 4–12；表 13、14 使用第 2 節的資料，表 15 使用第 3 節的評分。
+結果圖 2–4 會輸出到 `publication/generated/`，包含 600 dpi PNG、PDF 與 SVG。輸出表 I、II 對應主文表 1、2。表 3 是 LaTeX 內的報告建議。輸出表 III 和附錄輸出 IV–XI 對應主文表 4–12；表 13、14 使用第 2 節的資料，表 15 使用第 3 節的評分。
 
 ## 2. 從封存分數重算統計
 

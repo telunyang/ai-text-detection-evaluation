@@ -1,6 +1,10 @@
 # AI Text Detection Across Local Scoring Models and Calibration Settings
 
+![The circle marks a source passage and the diamond its generated counterpart. Changing the scorer can reverse their order. Calibration learns which direction indicates generated text and sets a threshold. Applying that rule to separate test passages reveals false alarms, misses, and errors shared by scorers.](assets/scoring-and-calibration.png)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+The circle marks a source passage and the diamond its generated counterpart. Changing the scorer can reverse their order. Calibration learns which direction indicates generated text and sets a threshold. Applying that rule to separate test passages reveals false alarms, misses, and errors shared by scorers.
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, and Yuen-Hsien Tseng
 
@@ -25,12 +29,13 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[analysis,test]"
 python -m pytest -q tests
+python publication/build_workflow.py --config publication/workflow_config.json
 python publication/build_publication_assets.py --config publication/assets_config.json
 python publication/build_appendix_tables.py --config publication/appendices_config.json
 python judge/review.py --config judge/config.json replay
 ```
 
-Figures 1–3 appear in `publication/generated/` as 600-dpi PNGs with PDF and SVG versions. Tables I and II in that directory correspond to main Tables 1 and 2. The next numbered main table is a reporting recommendation written in LaTeX. The CSV named III and the appendix CSVs IV–XI correspond to main Tables 4–12. Main Tables 13 and 14 use the transfer and source-adjustment tables from Section 2. Main Table 15 uses the quality screens in Section 3. Rendering starts with archived estimates; it does not refit them. Font availability can affect image appearance.
+Result plots (Figs. 2–4) appear in `publication/generated/` as 600-dpi PNGs with PDF and SVG versions. Tables I and II in that directory correspond to main Tables 1 and 2. The next numbered main table is a reporting recommendation written in LaTeX. The CSV named III and the appendix CSVs IV–XI correspond to main Tables 4–12. Main Tables 13 and 14 use the transfer and source-adjustment tables from Section 2. Main Table 15 uses the quality screens in Section 3. Rendering starts with archived estimates; it does not refit them. Font availability can affect image appearance.
 
 ## 2. Recompute from frozen scores on CPU
 

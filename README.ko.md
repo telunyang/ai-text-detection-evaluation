@@ -1,6 +1,10 @@
 # AI Text Detection Across Local Scoring Models and Calibration Settings
 
+![원은 원문, 마름모는 생성문을 뜻합니다. 채점 모델을 바꾸면 두 글의 점수 순서가 바뀔 수 있습니다. 보정 자료로 판정 방향과 임곗값을 정한 뒤 별도의 테스트 자료에서 오탐, 미탐, 여러 모델이 함께 놓친 사례를 비교합니다.](assets/scoring-and-calibration.png)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+원은 원문, 마름모는 생성문을 뜻합니다. 채점 모델을 바꾸면 두 글의 점수 순서가 바뀔 수 있습니다. 보정 자료로 판정 방향과 임곗값을 정한 뒤 별도의 테스트 자료에서 오탐, 미탐, 여러 모델이 함께 놓친 사례를 비교합니다.
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, Yuen-Hsien Tseng
 
@@ -15,12 +19,13 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[analysis,test]"
 python -m pytest -q tests
+python publication/build_workflow.py --config publication/workflow_config.json
 python publication/build_publication_assets.py --config publication/assets_config.json
 python publication/build_appendix_tables.py --config publication/appendices_config.json
 python judge/review.py --config judge/config.json replay
 ```
 
-그림 1–3은 `publication/generated/`에 600 dpi PNG, PDF, SVG로 저장됩니다. 출력 표 I과 II는 본문의 표 1과 2에 해당합니다. 본문 표 3은 LaTeX에 작성된 보고 항목 제안입니다. 출력 표 III과 부록용 IV–XI는 본문 표 4–12에 해당합니다. 표 13과 14는 2절의 자료를, 표 15는 3절의 평가 점수를 사용합니다.
+결과 그림 2–4은 `publication/generated/`에 600 dpi PNG, PDF, SVG로 저장됩니다. 출력 표 I과 II는 본문의 표 1과 2에 해당합니다. 본문 표 3은 LaTeX에 작성된 보고 항목 제안입니다. 출력 표 III과 부록용 IV–XI는 본문 표 4–12에 해당합니다. 표 13과 14는 2절의 자료를, 표 15는 3절의 평가 점수를 사용합니다.
 
 ## 2. 보관된 점수에서 통계 다시 계산하기
 
