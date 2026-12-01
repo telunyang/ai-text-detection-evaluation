@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from typing import Any
-import math
 
 
 def _score_shifted(logits, labels, mask):
@@ -20,36 +19,14 @@ def _score_shifted(logits, labels, mask):
     observed_sum = (observed * mask).sum()
     reference_sum = (reference * mask).sum()
     variance_sum = (variance * mask).sum()
-    discrepancy = (observed_sum - reference_sum) / variance_sum.sqrt().clamp_min(1e-12)
-
-    def masked_mean(values):
-        return ((values * mask).sum() / valid).item()
-
-    def masked_std(values):
-        mean = (values * mask).sum() / valid
-        var = (((values - mean).square() * mask).sum() / valid).clamp_min(0)
-        return var.sqrt().item()
-
-    entropy = -reference
-    entropy_max = entropy.masked_fill(mask == 0, float("-inf")).max().item()
-    entropy_min = entropy.masked_fill(mask == 0, float("inf")).min().item()
-    contributions = ((observed - reference) * mask).detach().cpu()
-    denom = variance_sum.sqrt().clamp_min(1e-12).item()
-
+    gap = observed_sum - reference_sum
+    denom = variance_sum.sqrt().clamp_min(1e-12)
     return {
-        "fdg_discrepancy": discrepancy.item(),
-        "fdg_raw_gap": (observed_sum - reference_sum).item(),
-        "fdg_denom": denom,
+        "fdg_discrepancy": (gap / denom).item(),
+        "fdg_raw_gap": gap.item(),
+        "fdg_denom": denom.item(),
         "token_count_used": int(mask.sum().item()),
-        "ll_mean": masked_mean(observed),
-        "ll_std": masked_std(observed),
-        "ref_mean": masked_mean(reference),
-        "ref_std": masked_std(reference),
-        "var_mean": masked_mean(variance),
-        "var_std": masked_std(variance),
-        "entropy_max": entropy_max,
-        "entropy_min": entropy_min,
-        "token_contributions": contributions[0].tolist(),
+        "ll_mean": (observed_sum / valid).item(),
     }
 
 

@@ -44,20 +44,6 @@ def _expand_registry(path: Path, data: dict[str, Any]) -> dict[str, Any]:
             models.append(entry)
         result["models"] = models
 
-    cloud_files = result.pop("cloud_model_files", None)
-    if cloud_files is not None:
-        models = []
-        for item in cloud_files:
-            file_path = _resolve_include(path, str(item))
-            payload = _read_yaml(file_path)
-            entry = payload.get("model", payload)
-            if not isinstance(entry, dict) or "id" not in entry:
-                raise ValueError(f"Cloud-model file must contain model.id: {file_path}")
-            entry = copy.deepcopy(entry)
-            entry["_config_path"] = str(file_path)
-            models.append(entry)
-        result["cloud_models"] = models
-
     profile_files = result.pop("profile_files", None)
     if profile_files is not None:
         profiles: dict[str, Any] = {}
@@ -122,14 +108,6 @@ def model_by_id(model_config: dict[str, Any], model_id: str) -> dict[str, Any]:
             return dict(model)
     available = ", ".join(str(m.get("id")) for m in model_config.get("models", []))
     raise KeyError(f"Unknown model id {model_id!r}. Available: {available}")
-
-
-def cloud_model_by_id(model_config: dict[str, Any], model_id: str) -> dict[str, Any]:
-    for model in model_config.get("cloud_models", []):
-        if model.get("id") == model_id:
-            return dict(model)
-    available = ", ".join(str(m.get("id")) for m in model_config.get("cloud_models", []))
-    raise KeyError(f"Unknown cloud model id {model_id!r}. Available: {available}")
 
 
 def scorer_set(model_config: dict[str, Any], name: str) -> list[str]:
@@ -219,7 +197,7 @@ def resolve_evaluation_config(experiment: dict[str, Any], scope: str = "local") 
     """Resolve common evaluation settings plus a scope-specific override."""
     root = dict(experiment.get("evaluation") or {})
     scoped = dict(root.get(scope) or {})
-    common = {key: value for key, value in root.items() if key not in {"local", "cloud", "binoculars"}}
+    common = {key: value for key, value in root.items() if key != "local"}
     resolved = deep_merge(common, scoped)
     resolved["metrics"] = deep_merge(
         {
@@ -252,13 +230,11 @@ def generation_semantics(experiment: dict[str, Any], scope: str) -> dict[str, An
     if not generation:
         raise ValueError("experiment.generation must be configured")
     length_root = copy.deepcopy(generation.get("length_alignment") or {})
-    selected_length = {key: value for key, value in length_root.items() if key not in {"local", "cloud"}}
+    selected_length = {key: value for key, value in length_root.items() if key != "local"}
     selected_length[scope] = copy.deepcopy(length_root.get(scope) or {})
     condition_map = copy.deepcopy(generation.get("conditions_by_tuning") or {})
     if scope == "local":
         selected_conditions = {key: condition_map.get(key) for key in ("base", "instruct") if key in condition_map}
-    elif scope == "cloud":
-        selected_conditions = {"cloud_instruct": condition_map.get("cloud_instruct")} if "cloud_instruct" in condition_map else {}
     else:
         raise ValueError(f"Unknown generation scope: {scope}")
     common = {
@@ -280,8 +256,6 @@ def scoring_semantics(experiment: dict[str, Any], scope: str) -> dict[str, Any]:
     """Return only settings that can change Fast-DetectGPT score rows."""
     if scope == "local":
         modes = experiment.get("scoring_modes") or []
-    elif scope == "cloud":
-        modes = experiment.get("cloud_scoring_modes") or []
     else:
         raise ValueError(f"Unknown scoring scope: {scope}")
     return {

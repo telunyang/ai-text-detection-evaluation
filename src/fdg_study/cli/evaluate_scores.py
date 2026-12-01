@@ -20,7 +20,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Fit thresholds on calibration only, then evaluate the untouched test split.")
     parser.add_argument("--experiment", required=True)
     parser.add_argument("--resume-config", default=None)
-    parser.add_argument("--scope", choices=["local", "cloud"], default="local")
+    parser.add_argument("--scope", choices=["local"], default="local")
     parser.add_argument("--inputs", nargs="+", required=True, help="Files or glob patterns")
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--checkpoint-dir", default=None)

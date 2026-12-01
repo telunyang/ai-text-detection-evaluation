@@ -10,7 +10,7 @@ from ..config import load_yaml
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build a deterministic common successful generation cohort.")
     parser.add_argument("--experiment", required=True)
-    parser.add_argument("--scope", choices=["local", "cloud"], required=True)
+    parser.add_argument("--scope", choices=["local"], required=True)
     parser.add_argument("--sources", required=True)
     parser.add_argument("--generation-inputs", nargs="+", required=True)
     parser.add_argument("--target-calibration-per-language", type=int, required=True)

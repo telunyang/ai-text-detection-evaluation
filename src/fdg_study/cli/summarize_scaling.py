@@ -115,7 +115,7 @@ def main() -> None:
     parser.add_argument("--metrics", required=True)
     parser.add_argument("--models", required=True)
     parser.add_argument("--output-dir", required=True)
-    parser.add_argument("--scope", choices=["local", "cloud"], required=True)
+    parser.add_argument("--scope", choices=["local"], required=True)
     args = parser.parse_args()
 
     metrics = pd.read_parquet(args.metrics)

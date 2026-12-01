@@ -137,9 +137,6 @@ experiment:
   - full_plain
   - suffix_plain
   - context_aligned
-  cloud_scoring_modes:
-  - full_plain
-  - suffix_plain
   evaluation:
     threshold_strategy: empirical_fpr
     target_fprs:
@@ -167,26 +164,6 @@ experiment:
         thresholds_parquet: true
         error_ledger_parquet: true
         summary_json: true
-    cloud:
-      metrics:
-        calibration_diagnostics: true
-        raw_auroc: true
-        calibrated_auroc: true
-        auprc: true
-        operating_points: false
-        bootstrap_ci: false
-      artifacts:
-        metrics_csv: true
-        metrics_parquet: true
-        thresholds_csv: false
-        thresholds_parquet: false
-        error_ledger_parquet: false
-        summary_json: true
   error_analysis:
     persistent_fraction: 0.5
     near_boundary_normalized: 0.25
-    char_ngram_size: 4
-    save_token_details: false
-  cross_scoring:
-    enabled: true
-    sample_per_language: 50

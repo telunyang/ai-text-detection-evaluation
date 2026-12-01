@@ -67,13 +67,6 @@ def _scorer_relation(record: dict, scorer: dict) -> str:
         return "same_family_cross_size"
     return "cross_family"
 
-FEATURE_KEYS = [
-    "fdg_discrepancy", "fdg_raw_gap", "fdg_denom", "token_count_used",
-    "ll_mean", "ll_std", "ref_mean", "ref_std", "var_mean", "var_std",
-    "entropy_max", "entropy_min",
-]
-
-
 def parse_args():
     parser = argparse.ArgumentParser(description="Score generated records with a local Fast-DetectGPT scorer.")
     parser.add_argument("--models", required=True)
@@ -85,26 +78,22 @@ def parse_args():
     parser.add_argument("--cohort-manifest", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--modes", nargs="*", default=None)
-    parser.add_argument("--save-token-details", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
     return parser.parse_args()
 
 
-def append_score(rows, base, label, mode, result, save_tokens):
+def append_score(rows, base, label, mode, result):
     if result is None:
         return
     out = dict(base)
     out.update({"label": label, "source_label": "ai" if label == 1 else "human", "scoring_mode": mode})
-    for key in FEATURE_KEYS:
-        out[key] = result.get(key)
-    if save_tokens:
-        out["token_contributions_json"] = json.dumps(result.get("token_contributions", []))
+    out.update(result)
     rows.append(out)
 
 
 def _usable_modes(experiment_cfg: dict, record: dict, requested_modes: list[str] | None) -> list[str]:
     modes = scoring_modes_for_record(
-        experiment_cfg, record.get("generator_tuning"), requested=requested_modes
+        experiment_cfg, requested=requested_modes
     )
     is_continuation = "continuation" in str(record.get("condition") or "")
     return [
@@ -137,7 +126,7 @@ def main():
     runtime_semantics = resolve_local_runtime_semantics(entry, hardware_cfg)
     scoring_semantics_sha256 = canonical_hash({
         "scoring": scoring_view, "scorer": scorer_semantics, "runtime": runtime_semantics,
-        "requested_modes": requested_modes, "save_token_details": bool(args.save_token_details),
+        "requested_modes": requested_modes,
         "max_length": max_length,
     })
     fingerprint, fingerprint_payload = checkpoint_fingerprint(
@@ -145,12 +134,11 @@ def main():
         config_paths=[entry.get("_config_path", args.models), args.hardware],
         input_paths=[args.cohort_manifest],
         parameters={
-            "checkpoint_schema": 3,
+            "checkpoint_schema": 4,
             "scorer_id": args.scorer_id,
             "scope": scope,
             "scoring_semantics": scoring_view,
             "requested_modes": requested_modes,
-            "save_token_details": args.save_token_details,
             "max_length": max_length,
             "cohort_manifest": str(args.cohort_manifest),
             "scorer_semantics": scorer_semantics,
@@ -273,12 +261,12 @@ def main():
             record_rows: list[dict] = []
 
             if "full_plain" in modes:
-                append_score(record_rows, base, 0, "full_plain", score_plain_text(loaded, record["source_text"], max_length), args.save_token_details)
-                append_score(record_rows, base, 1, "full_plain", score_plain_text(loaded, record["generated_text"], max_length), args.save_token_details)
+                append_score(record_rows, base, 0, "full_plain", score_plain_text(loaded, record["source_text"], max_length))
+                append_score(record_rows, base, 1, "full_plain", score_plain_text(loaded, record["generated_text"], max_length))
 
             if "suffix_plain" in modes and is_continuation:
-                append_score(record_rows, base, 0, "suffix_plain", score_plain_text(loaded, record["human_suffix"], max_length), args.save_token_details)
-                append_score(record_rows, base, 1, "suffix_plain", score_plain_text(loaded, record["generated_continuation"], max_length), args.save_token_details)
+                append_score(record_rows, base, 0, "suffix_plain", score_plain_text(loaded, record["human_suffix"], max_length))
+                append_score(record_rows, base, 1, "suffix_plain", score_plain_text(loaded, record["generated_continuation"], max_length))
 
             if "context_aligned" in modes and is_continuation:
                 same_model = str(record.get("generator_id")) == args.scorer_id
@@ -305,8 +293,8 @@ def main():
                     ai_target = json.loads(record["generated_target_ids_json"])
                 else:
                     ai_target = loaded.tokenizer.encode(record["generated_continuation"], add_special_tokens=False)
-                append_score(record_rows, base, 0, "context_aligned", score_target_with_context(loaded, context_ids, human_target, max_length), args.save_token_details)
-                append_score(record_rows, base, 1, "context_aligned", score_target_with_context(loaded, context_ids, ai_target, max_length), args.save_token_details)
+                append_score(record_rows, base, 0, "context_aligned", score_target_with_context(loaded, context_ids, human_target, max_length))
+                append_score(record_rows, base, 1, "context_aligned", score_target_with_context(loaded, context_ids, ai_target, max_length))
 
             if len(record_rows) != len(expected_keys):
                 raise RuntimeError(

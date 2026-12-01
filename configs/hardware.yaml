@@ -22,10 +22,6 @@ hardware:
   environment:
     PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
     TOKENIZERS_PARALLELISM: 'false'
-  telemetry:
-    sample_interval_seconds: 1
-    gpu_hourly_usd: 0.0
-    electricity_usd_per_kwh: 0.0
   require_explicit_model_profile: true
 profile_files:
 - configs/hardware_profiles/gpu1_bf16.yaml

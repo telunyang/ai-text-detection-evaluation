@@ -33,7 +33,8 @@ def jobs(cfg):
     evaluation = run/"evaluation"
     yield "evaluate", "local.evaluate", "evaluate_scores", ["--experiment",cfg["experiment"],"--resume-config",cfg["resume"],"--scope","local","--inputs",run/"scores/*.parquet","--output-dir",evaluation]
     yield "evaluate", "local.scaling_analysis", "summarize_scaling", ["--metrics",evaluation/"metrics.parquet","--models",cfg["models"],"--scope","local","--output-dir",run/"analysis"]
-    yield "evaluate", "errors.analyze", "analyze_errors", ["--ledger",evaluation/"error_ledger.parquet","--output-dir",run/"errors"]
+    error_options = experiment["error_analysis"]
+    yield "evaluate", "errors.analyze", "analyze_errors", ["--ledger",evaluation/"error_ledger.parquet","--output-dir",run/"errors", "--persistent-fraction", error_options["persistent_fraction"], "--near-boundary-normalized", error_options["near_boundary_normalized"]]
 
 
 def main():

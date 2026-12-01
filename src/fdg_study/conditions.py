@@ -8,10 +8,6 @@ SUPPORTED_CONDITIONS_BY_TUNING: dict[str, tuple[str, ...]] = {
         "instruct_prompted_continuation",
         "instruct_paraphrase",
     ),
-    "cloud_instruct": (
-        "instruct_prompted_continuation",
-        "instruct_paraphrase",
-    ),
 }
 
 def conditions_for_tuning(
@@ -55,12 +51,11 @@ def conditions_for_tuning(
 
 def scoring_modes_for_record(
     experiment: dict[str, Any],
-    generator_tuning: str | None,
     requested: list[str] | None = None,
 ) -> list[str]:
     if requested is not None:
         return list(requested)
-    key = "cloud_scoring_modes" if str(generator_tuning) == "cloud_instruct" else "scoring_modes"
+    key = "scoring_modes"
     configured = experiment.get(key)
     if not isinstance(configured, list) or not configured:
         raise ValueError(f"experiment.{key} must be a non-empty list")
