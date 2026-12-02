@@ -32,7 +32,7 @@ python judge/review.py --config judge/config.json replay
 論文に付属する `supplementary_materials.zip` をルートに置きます。展開前に `sha256sum supplementary_materials.zip` または PowerShell の `Get-FileHash supplementary_materials.zip` で以下の SHA-256 と照合してください。
 
 ```text
-e87c9b230397fcc36c34a1b5c5a2bce3852de8006223db303d6c09647f531988
+6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
 ```
 
 ```bash
@@ -93,6 +93,8 @@ python run_study.py --config workflow.json --stage recalibration --execute
 python run_study.py --config workflow.json --stage lexical --execute
 python run_study.py --config workflow.json --stage dependence --execute
 ```
+
+先に `score-diagnostics` を実行してください。続く `dependence` では、同じ実行で生成した `error_dependence.csv` を使って点推定値を照合します。診断結果の出力先を変更する場合は、依存性分析の設定で `baseline_estimates` も更新してください。
 
 出力先を移すときは `analysis/configs/` と `workflow.json` を併せて変更します。主要分析は Linux のファイルロックを使用します。新規ダウンロードやモデルと実行環境の更新は生成結果に影響します。掲載値との照合には第 2 節のデータを使ってください。
 

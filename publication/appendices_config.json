@@ -14,12 +14,12 @@
     "instruct_paraphrase": "Paraphrasing"
   },
   "inputs": {
-    "interactions": "publication/data/appendix_interactions.csv",
-    "calibration": "publication/data/appendix_calibration.csv",
+    "interactions": "publication/data/interactions.csv",
+    "calibration": "publication/data/operating.csv",
     "transfer": "publication/data/appendix_transfer.csv",
     "fixed_misses": "publication/data/appendix_fixed_misses.csv",
     "joint_misses": "publication/data/appendix_joint_misses.csv",
-    "lexical": "publication/data/appendix_lexical.csv",
+    "lexical": "publication/data/regression.csv",
     "likelihood": "publication/data/appendix_likelihood.csv",
     "composition": "publication/data/appendix_composition.csv"
   }

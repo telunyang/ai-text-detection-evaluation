@@ -32,7 +32,7 @@ python judge/review.py --config judge/config.json replay
 논문과 함께 제공되는 `supplementary_materials.zip`을 저장소 최상위에 놓으세요. 압축을 풀기 전에 `sha256sum supplementary_materials.zip` 또는 PowerShell의 `Get-FileHash supplementary_materials.zip`을 실행하여 아래 SHA-256과 대조하세요.
 
 ```text
-e87c9b230397fcc36c34a1b5c5a2bce3852de8006223db303d6c09647f531988
+6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
 ```
 
 ```bash
@@ -93,6 +93,8 @@ python run_study.py --config workflow.json --stage recalibration --execute
 python run_study.py --config workflow.json --stage lexical --execute
 python run_study.py --config workflow.json --stage dependence --execute
 ```
+
+먼저 `score-diagnostics`를 실행하세요. 이어서 `dependence`는 같은 실행에서 생성한 `error_dependence.csv`로 점추정치를 검증합니다. 진단 결과의 출력 경로를 바꾸면 의존성 분석 설정의 `baseline_estimates`도 수정하세요.
 
 출력 경로를 바꾸면 `analysis/configs/`와 `workflow.json`도 함께 수정하세요. 주요 분석은 Linux 파일 잠금을 사용합니다. 자료나 모델 버전, 실행 환경이 달라지면 새로 생성한 글도 달라질 수 있습니다. 논문 수치를 확인하려면 2절의 보관 점수를 사용하세요.
 

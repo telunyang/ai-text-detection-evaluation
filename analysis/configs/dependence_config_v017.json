@@ -1,6 +1,6 @@
 {
   "ledger": "outputs/study_qwen25_completed/evaluation/error_ledger.parquet",
-  "baseline_estimates": "publication/data/error_dependence.csv",
+  "baseline_estimates": "analysis/outputs/statistics/error_dependence.csv",
   "output_dir": "analysis/outputs/dependence",
   "languages": [
     "en",

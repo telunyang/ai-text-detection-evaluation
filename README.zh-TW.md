@@ -32,7 +32,7 @@ python judge/review.py --config judge/config.json replay
 將隨論文提供的 `supplementary_materials.zip` 放在根目錄。先用 `sha256sum supplementary_materials.zip` 或 PowerShell 的 `Get-FileHash supplementary_materials.zip` 核對下列 SHA-256，再解壓縮。
 
 ```text
-e87c9b230397fcc36c34a1b5c5a2bce3852de8006223db303d6c09647f531988
+6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
 ```
 
 ```bash
@@ -93,6 +93,8 @@ python run_study.py --config workflow.json --stage recalibration --execute
 python run_study.py --config workflow.json --stage lexical --execute
 python run_study.py --config workflow.json --stage dependence --execute
 ```
+
+先執行 `score-diagnostics`，再執行 `dependence`。後者會用同一次分析產生的 `error_dependence.csv` 核對點估計。若更改診斷結果的輸出目錄，請同步修改相依性分析設定中的 `baseline_estimates`。
 
 更改輸出路徑時，同步更新 `analysis/configs/` 與 `workflow.json`。主要分析使用 Linux 檔案鎖。新下載的資料、模型修訂或 GPU 環境都可能改變結果。若要核對論文數值，請使用第 2 節。
 

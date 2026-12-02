@@ -42,7 +42,7 @@ Result plots (Figs. 2–4) appear in `publication/generated/` as 600-dpi PNGs wi
 Place the `supplementary_materials.zip` distributed with the paper in the repository root. The large archive is distributed separately from the source tree. SHA-256 of the companion used for this release:
 
 ```text
-e87c9b230397fcc36c34a1b5c5a2bce3852de8006223db303d6c09647f531988
+6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
 ```
 
 Use `sha256sum supplementary_materials.zip` on Linux or `Get-FileHash supplementary_materials.zip` on Windows. Extract a copy for analysis. The archive contains the same analysis entry points provided in `data/paper_supplement_20261110/scripts/` and supplies their input arrays, manifests and reference outputs.
@@ -118,7 +118,7 @@ python run_study.py --config workflow.json --stage lexical --execute
 python run_study.py --config workflow.json --stage dependence --execute
 ```
 
-The default diagnostics expect the run directory specified in `analysis/configs/`. If you relocate the run, update these paths and `workflow.json` together. The dependence script compares results against a published baseline; discrepancies for a newly generated corpus need interpretation. Use the frozen-score route to check the published numbers. Publication CSVs are fixed inputs for redrawing the manuscript and are not overwritten by a fresh experiment.
+The default diagnostics expect the run directory specified in `analysis/configs/`. If you relocate the run, update these paths and `workflow.json` together. Run `score-diagnostics` before `dependence`. The latter checks its point estimates against `error_dependence.csv` from the same run. If you change the diagnostics output directory, update `baseline_estimates` in the dependence configuration. Use the frozen-score route to check the published numbers. Publication CSVs are fixed inputs for redrawing the manuscript and are not overwritten by a fresh experiment.
 
 ## Attribution and distribution
 
