@@ -2,9 +2,11 @@
 
 ![圆形代表原文，菱形代表生成文本。更换评分模型可能改变两篇文本的得分顺序。校准数据用于确定分数方向和阈值，再将规则应用于独立测试文本，比较误报、漏检和多个模型共同漏检的情况。](assets/scoring-and-calibration.png)
 
+[![DOI: 10.5281/zenodo.24862359](https://zenodo.org/badge/DOI/10.5281/zenodo.24862359.svg)](https://doi.org/10.5281/zenodo.24862359)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0) · [引用本研究的复现数据 (DOI)](https://doi.org/10.5281/zenodo.24862359)
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
 
 圆形代表原文，菱形代表生成文本。更换评分模型可能改变两篇文本的得分顺序。校准数据用于确定分数方向和阈值，再将规则应用于独立测试文本，比较误报、漏检和多个模型共同漏检的情况。
 

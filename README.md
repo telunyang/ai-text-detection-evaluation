@@ -2,9 +2,11 @@
 
 ![The circle marks a source passage and the diamond its generated counterpart. Changing the scorer can reverse their order. Calibration learns which direction indicates generated text and sets a threshold. Applying that rule to separate test passages reveals false alarms, misses, and errors shared by scorers.](assets/scoring-and-calibration.png)
 
+[![DOI: 10.5281/zenodo.24862359](https://zenodo.org/badge/DOI/10.5281/zenodo.24862359.svg)](https://doi.org/10.5281/zenodo.24862359)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0) · [Cite the replication data (DOI)](https://doi.org/10.5281/zenodo.24862359)
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
 
 Take one passage and score it twice. If two models rank it differently, which result should a writer trust? The figure follows that question from the first score to the errors we can actually count on held-out text.
 
