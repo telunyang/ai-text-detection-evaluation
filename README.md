@@ -4,7 +4,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0) · [Cite the replication data (DOI)](https://doi.org/10.5281/zenodo.24862359)
 
 Take one passage and score it twice. If two models rank it differently, which result should a writer trust? The figure follows that question from the first score to the errors we can actually count on held-out text.
 

@@ -4,7 +4,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0) · [재현 데이터 인용 (DOI)](https://doi.org/10.5281/zenodo.24862359)
 
 원은 원문, 마름모는 생성문을 뜻합니다. 채점 모델을 바꾸면 두 글의 점수 순서가 바뀔 수 있습니다. 보정 자료로 판정 방향과 임곗값을 정한 뒤 별도의 테스트 자료에서 오탐, 미탐, 여러 모델이 함께 놓친 사례를 비교합니다.
 

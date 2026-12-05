@@ -4,7 +4,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0) · [再現用データの引用 (DOI)](https://doi.org/10.5281/zenodo.24862359)
 
 丸は原文、ひし形は生成文を表します。採点モデルを替えると順位が逆転する場合があります。校正データで判定の向きとしきい値を決め、別のテスト文で誤検出、見逃し、複数モデルに共通する見逃しを比較します。
 

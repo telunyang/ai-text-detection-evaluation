@@ -4,7 +4,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0) · [引用本研究的重現資料 (DOI)](https://doi.org/10.5281/zenodo.24862359)
 
 圓形代表原文，菱形代表生成文本。更換評分模型後，兩篇文本的分數排序可能對調。校準資料用來決定分數往哪一側代表生成文本，以及門檻設在哪裡。將規則套用到另一批測試文本，就能比較原文被誤標、生成文本被漏判及多個模型共同漏判的情形。
 
