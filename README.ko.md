@@ -4,6 +4,8 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+
 원은 원문, 마름모는 생성문을 뜻합니다. 채점 모델을 바꾸면 두 글의 점수 순서가 바뀔 수 있습니다. 보정 자료로 판정 방향과 임곗값을 정한 뒤 별도의 테스트 자료에서 오탐, 미탐, 여러 모델이 함께 놓친 사례를 비교합니다.
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, Yuen-Hsien Tseng
@@ -32,12 +34,12 @@ python judge/review.py --config judge/config.json replay
 논문과 함께 제공되는 `supplementary_materials.zip`을 저장소 최상위에 놓으세요. 압축을 풀기 전에 `sha256sum supplementary_materials.zip` 또는 PowerShell의 `Get-FileHash supplementary_materials.zip`을 실행하여 아래 SHA-256과 대조하세요.
 
 ```text
-6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
+f5dbf23e2ac0a5945378d3308025ea11436fdd83488fc6b2d62fcd0264495c8c
 ```
 
 ```bash
 python -m zipfile -e supplementary_materials.zip data
-cd data/paper_supplement_20261110
+cd data/replication_data
 python -m pip install -r requirements-analysis.txt
 python scripts/verify_bundle.py
 bash run_analysis.sh

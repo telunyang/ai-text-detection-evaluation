@@ -4,13 +4,15 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-The circle marks a source passage and the diamond its generated counterpart. Changing the scorer can reverse their order. Calibration learns which direction indicates generated text and sets a threshold. Applying that rule to separate test passages reveals false alarms, misses, and errors shared by scorers.
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+
+Take one passage and score it twice. If two models rank it differently, which result should a writer trust? The figure follows that question from the first score to the errors we can actually count on held-out text.
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, and Yuen-Hsien Tseng
 
-How much does a detection result change when a different local model scores the passage or a different sample sets the threshold? We study this question using five HPLT language collections, 15 generation configurations, and ten scorers.
+We kept the passages fixed and changed the scorer and the calibration data. Across five HPLT language collections, ten scorers evaluated text from 15 generation settings.
 
-This repository contains the study-specific Fast-DetectGPT scoring implementation, corpus preparation, local generation, calibration, statistical analyses, figure builders, and blinded review workflow. Run commands from the repository root. Choose the entry point that matches the question:
+If you want to explore the results, start with the figures. You can rebuild them on a laptop. To check an estimate against the saved scores, download the replication archive. The full generation workflow is here too.
 
 | Goal | Inputs | Entry point |
 |---|---|---|
@@ -39,17 +41,17 @@ Result plots (Figs. 2–4) appear in `publication/generated/` as 600-dpi PNGs wi
 
 ## 2. Recompute from frozen scores on CPU
 
-Place the `supplementary_materials.zip` distributed with the paper in the repository root. The large archive is distributed separately from the source tree. SHA-256 of the companion used for this release:
+Place the `supplementary_materials.zip` from the linked release in the repository root. The large archive is distributed separately from the source tree. SHA-256 of the companion used for this release:
 
 ```text
-6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
+f5dbf23e2ac0a5945378d3308025ea11436fdd83488fc6b2d62fcd0264495c8c
 ```
 
 Use `sha256sum supplementary_materials.zip` on Linux or `Get-FileHash supplementary_materials.zip` on Windows. Extract a copy for analysis. The archive contains the same analysis entry points provided in `data/paper_supplement_20261110/scripts/` and supplies their input arrays, manifests and reference outputs.
 
 ```bash
 python -m zipfile -e supplementary_materials.zip data
-cd data/paper_supplement_20261110
+cd data/replication_data
 python -m pip install -r requirements-analysis.txt
 python scripts/verify_bundle.py
 bash run_analysis.sh
@@ -58,7 +60,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/recomp
 cd ../..
 ```
 
-Use Linux/WSL for the shell recipe. Verify checksums **before** regeneration because reports, timestamps, and manifests change on rerun. Keep the ZIP as the reference. The workflow uses frozen scores with the original source pairing and 5,000 resamples, without loading model weights. Inspect `tables/00_audit/` for 1,750 metric groups, `01_continuation/` for paired mode differences, `02_shared_misses/` for dependence and lexical associations, `03_quality/` for quality proxies, and `04_transfer/` for calibration transfer. All five directories are under `tables/`. At the 1% calibration target the published analysis gives 13,384 joint misses among 25,000 test paraphrases. Task exclusion leaves 715 of 750 settings unchanged. See the archive's `READ_CURRENT_RELEASE.md` for tolerances, tied-host handling, and the distinction between portable analyses and the 69 joint-recalibration cases requiring the full score tree.
+Use Linux/WSL for the shell recipe. Verify checksums **before** regeneration because reports, timestamps, and manifests change on rerun. Keep the ZIP as the reference. The workflow uses frozen scores with the original source pairing and 5,000 resamples, without loading model weights. Inspect `tables/00_audit/` for 1,750 metric groups, `01_continuation/` for paired mode differences, `02_shared_misses/` for dependence and lexical associations, `03_quality/` for quality proxies, and `04_transfer/` for calibration transfer. All five directories are under `tables/`. At the 1% calibration target the published analysis gives 13,384 joint misses among 25,000 test paraphrases. Task exclusion leaves 715 of 750 settings unchanged. See the archive's `README.md` for tolerances, tied-host handling, and the distinction between portable analyses and the 69 joint-recalibration cases requiring the full score tree.
 
 ## 3. Replay the model-assisted quality review or conduct a new one
 

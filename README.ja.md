@@ -4,6 +4,8 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+
 丸は原文、ひし形は生成文を表します。採点モデルを替えると順位が逆転する場合があります。校正データで判定の向きとしきい値を決め、別のテスト文で誤検出、見逃し、複数モデルに共通する見逃しを比較します。
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, Yuen-Hsien Tseng
@@ -32,12 +34,12 @@ python judge/review.py --config judge/config.json replay
 論文に付属する `supplementary_materials.zip` をルートに置きます。展開前に `sha256sum supplementary_materials.zip` または PowerShell の `Get-FileHash supplementary_materials.zip` で以下の SHA-256 と照合してください。
 
 ```text
-6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
+f5dbf23e2ac0a5945378d3308025ea11436fdd83488fc6b2d62fcd0264495c8c
 ```
 
 ```bash
 python -m zipfile -e supplementary_materials.zip data
-cd data/paper_supplement_20261110
+cd data/replication_data
 python -m pip install -r requirements-analysis.txt
 python scripts/verify_bundle.py
 bash run_analysis.sh

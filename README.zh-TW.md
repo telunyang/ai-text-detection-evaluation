@@ -4,6 +4,8 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+[Replication data · v1.0.0](https://github.com/telunyang/ai-text-detection-evaluation/releases/tag/v1.0.0)
+
 圓形代表原文，菱形代表生成文本。更換評分模型後，兩篇文本的分數排序可能對調。校準資料用來決定分數往哪一側代表生成文本，以及門檻設在哪裡。將規則套用到另一批測試文本，就能比較原文被誤標、生成文本被漏判及多個模型共同漏判的情形。
 
 Te-Lun Yang, Ping Yang, Meng-Tsung Tsai, Yuen-Hsien Tseng
@@ -32,12 +34,12 @@ python judge/review.py --config judge/config.json replay
 將隨論文提供的 `supplementary_materials.zip` 放在根目錄。先用 `sha256sum supplementary_materials.zip` 或 PowerShell 的 `Get-FileHash supplementary_materials.zip` 核對下列 SHA-256，再解壓縮。
 
 ```text
-6b6120b43c6ea10f18da5c5266445fb166791115e2439a5422deb3dbe962a61e
+f5dbf23e2ac0a5945378d3308025ea11436fdd83488fc6b2d62fcd0264495c8c
 ```
 
 ```bash
 python -m zipfile -e supplementary_materials.zip data
-cd data/paper_supplement_20261110
+cd data/replication_data
 python -m pip install -r requirements-analysis.txt
 python scripts/verify_bundle.py
 bash run_analysis.sh
